@@ -55,21 +55,17 @@
 
   /* ---------- entrada ao rolar ---------- */
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });
+    var meio = innerWidth / 2; es.forEach(function (e) { if (!e.isIntersecting) return; var r = e.boundingClientRect, dist = Math.abs(r.left + r.width / 2 - meio) / meio; e.target.style.transitionDelay = Math.round(Math.min(1, dist) * 240) + 'ms'; e.target.classList.add('vis'); io.unobserve(e.target); });
   }, { rootMargin: '0px 0px -6% 0px' });
-  function observar() { d.querySelectorAll('.rev:not(.vis),.item:not(.vis)').forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); }); }
+  function observar() { d.querySelectorAll('.rev:not(.vis),.item:not(.vis)').forEach(function (el) { io.observe(el); }); }
 
   /* ---------- portfólio ---------- */
   var grade = d.getElementById('grade'), mais = d.getElementById('mais'), filtro = 'todos';
   var passoN = matchMedia('(max-width:640px)').matches ? 12 : 24, limite = passoN;
-  d.querySelectorAll('.filtros button').forEach(function (b) {
-    var n = b.dataset.f === 'todos' ? OBRAS.length : OBRAS.filter(function (p) { return p.f === b.dataset.f; }).length;
-    var c = d.createElement('sup'); c.textContent = n; b.appendChild(c);
-  });
   OBRAS.forEach(function (p, i) {
     var f = d.createElement('figure'); f.className = 'item'; f.tabIndex = 0; f.dataset.i = i;
     f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Ampliar: ' + p.t);
-    f.innerHTML = '<div class="fr"><img src="img/p/' + p.c + '.webp" alt="' + p.t + ', tatuagem de Álvaro Borges" width="720" height="900"></div><figcaption>' + p.t + '</figcaption>';
+    f.innerHTML = '<div class="fr"><img src="img/p/' + p.c + '.webp" alt="' + p.t + ', tatuagem de Álvaro Borges" width="720" height="900"></div>';
     grade.appendChild(f);
   });
   var itens = [].slice.call(grade.children);
@@ -82,12 +78,6 @@
     observar();
   }
   aplicar();
-  d.querySelectorAll('.filtros button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      d.querySelectorAll('.filtros button').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
-      filtro = b.dataset.f; limite = passoN; aplicar();
-    });
-  });
   mais.addEventListener('click', function () { limite += passoN; aplicar(); });
 
   /* lightbox */

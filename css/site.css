@@ -118,7 +118,6 @@ h3{margin:0;font:400 clamp(28px,2.6vw,38px)/1.1 var(--serif)}
   transition:border-color .3s var(--ease),color .3s var(--ease),background .3s var(--ease)}
 .filtros button:hover{color:var(--osso);border-color:var(--linha2)}
 .filtros button.on{background:var(--osso);border-color:var(--osso);color:var(--bg)}
-.filtros sup{font-size:11px;margin-left:6px;opacity:.6;vertical-align:1px}
 .grade{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.2vw,16px);max-width:1320px;margin:0 auto}
 .item{margin:0;cursor:pointer;outline:none;opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .item.vis{opacity:1;transform:none}
@@ -273,3 +272,10 @@ h3{margin:0;font:400 clamp(28px,2.6vw,38px)/1.1 var(--serif)}
   *{transition:none!important;animation:none!important}
   .rev,.item,.hero .nome,.hero .ficha,.hero .hero-base,.quadro{opacity:1;transform:none}
 }
+
+/* molduras minimalistas: passe-partout fino + filete em todas as imagens */
+.quadro,.pj-foto,.s-foto,.est-foto,.mapa iframe,.fr{padding:clamp(6px,.75vw,10px)!important;background:var(--bg3)!important;border:1px solid var(--linha2)!important;box-sizing:border-box}
+.fr img{transform:none!important;transition:filter .3s var(--ease)}
+.item:hover .fr img,.item:focus-visible .fr img{filter:brightness(1.08)}
+.item:hover .fr,.item:focus-visible .fr{border-color:var(--cinza)!important}
+.lb img{padding:clamp(6px,.75vw,10px);background:var(--bg3);border:1px solid var(--linha2)}
